@@ -87,7 +87,7 @@
       return (Calc.sidewaysFactor(dailySwingPct, days, leverage) - 1) * 100;
     },
 
-    /** 하루 변동폭 x, 레버리지 L 일 때 하루 감쇠(%) = (1+Lx)(1-Lx)-1 */
+    /** 하루 변동폭 x, 레버리지 L 일 때 감쇠(%). 하루 +x% 다음 날 -x%로 되돌아오는 2일 1회 왕복 기준: (1+Lx)(1-Lx)-1 */
     dailyDecay: function (dailySwingPct, leverage) {
       const x = dailySwingPct / 100;
       return ((1 + leverage * x) * (1 - leverage * x) - 1) * 100;
@@ -504,7 +504,7 @@
       grid([
         item('기초지수 ' + num(days, 0) + '일 누적', pct(baseReturn, 2, true)),
         item(lev + '배 ETF ' + num(days, 0) + '일 누적', pct(levReturn, 2, true), { cls: cls(levReturn) }),
-        item('하루 감쇠 (' + lev + '배, ±' + plain(swing) + '%)', pct(perDay, 2, true), { cls: cls(perDay) }),
+        item('2일 감쇠 (' + lev + '배, ±' + plain(swing) + '% 왕복 1회)', pct(perDay, 2, true), { cls: cls(perDay) }),
         item('3배 ETF 감쇠 (vs 3×지수)', pct(drag, 2, true), { cls: cls(drag) })
       ]) +
       '<p class="res-note">하루 ±' + plain(swing) + '%가 ' + num(days, 0) + '일 이어지면 기초지수는 ' +
