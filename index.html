@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주식·ETF 계산기 — 물타기 평단가·레버리지 손익분기·환율 양도세·목표가 | 90초 주식계산소</title>
+<meta name="description" content="물타기 평단가, 2배·3배 레버리지 ETF 변동성 끌림과 손익분기, 미국주식 환율 반영 실수익률과 양도소득세(250만 원 공제), 목표 수익률별 매도가를 무료로 계산하세요. 회원가입 없이 브라우저에서 바로 계산됩니다.">
+<meta name="keywords" content="물타기 계산기, 평단가 계산기, 레버리지 ETF 계산기, 변동성 끌림, 손익분기, 미국주식 양도소득세 계산기, 250만원 공제, 환율 수익률, 목표가 계산기, 분할 익절">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="90초 주식계산소">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://jys5057-design.github.io/stock-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4bd8'/%3E%3Cpath d='M14 42l10-12 8 7 14-19' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="90초 주식계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="주식·ETF 계산기 4종 — 물타기·레버리지·환율 양도세·목표가">
+<meta property="og:description" content="단타와 스윙에 필요한 계산을 한 화면에서. 물타기 평단가, 3배 레버리지 횡보장 감쇠, 미국주식 환율·양도세, 목표 수익률별 매도가와 분할 익절 평균가.">
+<!-- og:image·twitter:image 는 절대 주소여야 SNS 카드에 이미지가 뜹니다. -->
+<meta property="og:image" content="https://jys5057-design.github.io/stock-calc/og-image.png">
+<meta property="og:image:alt" content="90초 주식계산소 — 주식·ETF 계산기 4종">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="주식·ETF 계산기 4종 — 물타기·레버리지·환율 양도세·목표가">
+<meta name="twitter:description" content="물타기 평단가, 3배 레버리지 변동성 끌림, 미국주식 환율·양도세, 목표가·분할 익절을 무료로 계산.">
+<meta name="twitter:image" content="https://jys5057-design.github.io/stock-calc/og-image.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "90초 주식계산소 — 주식·ETF 계산기 4종",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (웹 브라우저)",
+  "inLanguage": "ko-KR",
+  "description": "물타기 평단가, 레버리지 ETF 변동성 끌림·손익분기, 미국주식 환율 반영 실수익률과 양도소득세, 목표 수익률별 매도가와 분할 익절 평균가를 계산하는 무료 웹 도구입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "물타기·추가매수 평단가 계산",
+    "레버리지 ETF 변동성 끌림·손익분기 계산",
+    "미국주식 환율 반영 실수익률·양도소득세 간이 계산",
+    "목표 수익률별 매도가·분할 익절 평균가 계산"
+  ],
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">↗</span>
+      <span class="brand-text">
+        <strong>90초 주식계산소</strong>
+        <small>물타기 · 레버리지 · 환율세금 · 목표가</small>
+      </span>
+    </a>
+    <div class="header-tools">
+      <div class="switch" role="group" aria-label="표시 통화 선택">
+        <button type="button" id="curKRW" class="switch-btn is-on" aria-pressed="true">원화</button>
+        <button type="button" id="curUSD" class="switch-btn" aria-pressed="false">달러</button>
+      </div>
+      <button type="button" id="themeToggle" class="icon-btn" aria-pressed="false" title="라이트/다크 전환">
+        <span id="themeIcon" aria-hidden="true">◐</span><span class="sr-only">화면 테마 전환</span>
+      </button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="계산기 선택">
+    <div class="wrap tabs-inner">
+      <button type="button" role="tab" id="tab-1" class="tab is-on" aria-selected="true" aria-controls="panel-1" data-tab="1"><span class="tab-num">1</span>물타기 평단가</button>
+      <button type="button" role="tab" id="tab-2" class="tab" aria-selected="false" aria-controls="panel-2" data-tab="2" tabindex="-1"><span class="tab-num">2</span>레버리지 손익분기</button>
+      <button type="button" role="tab" id="tab-3" class="tab" aria-selected="false" aria-controls="panel-3" data-tab="3" tabindex="-1"><span class="tab-num">3</span>환율·양도세</button>
+      <button type="button" role="tab" id="tab-4" class="tab" aria-selected="false" aria-controls="panel-4" data-tab="4" tabindex="-1"><span class="tab-num">4</span>목표가·분할익절</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="intro" id="intro">
+    <h1>주식·ETF 계산기 4종</h1>
+    <p class="intro-lede">
+      물타기 평단가, 2배·3배 레버리지 ETF의 변동성 끌림, 미국주식 환율과 양도소득세, 목표 수익률별 매도가까지 —
+      단타와 스윙에서 매일 쓰는 네 가지 계산을 한 화면에서 처리합니다.
+      입력한 값은 브라우저 안에서만 계산되고 어디로도 전송되지 않으며, 회원가입도 필요 없습니다.
+    </p>
+    <ul class="intro-cards">
+      <li><a href="#tab1" data-goto="1"><strong>① 물타기 평단가</strong><span>추가 매수 후 새 평단가와 본전까지 필요한 상승률</span></a></li>
+      <li><a href="#tab2" data-goto="2"><strong>② 레버리지 손익분기</strong><span>손실률별 복구 상승률, 3배 ETF 횡보장 누적 감쇠</span></a></li>
+      <li><a href="#tab3" data-goto="3"><strong>③ 환율·양도세</strong><span>달러 수익이 원화로 얼마인지, 세후 실수익까지</span></a></li>
+      <li><a href="#tab4" data-goto="4"><strong>④ 목표가·분할익절</strong><span>수익률별 매도가 표와 분할 매도 평균가</span></a></li>
+    </ul>
+    <p class="intro-note">
+      기준: 2026년 12월 · 원화/달러 표시 전환 지원 · 미국주식 양도소득세는 소득세 20% + 지방소득세 2% = <strong>22%</strong>, 연 기본공제 <strong>250만 원</strong>을 적용한 간이 계산입니다.
+    </p>
+  </section>
+
+  <!-- ============================================================
+       [광고 슬롯 A · 상단] 애드센스 승인 후 아래 주석 자리에
+       광고 코드 <ins class="adsbygoogle" ...> 와 (adsbygoogle = window.adsbygoogle || []).push({}); 를 붙여넣으세요.
+       권장: 반응형 / 디스플레이 광고 1개.
+       ============================================================ -->
+  <div class="ad-slot" data-ad="top"><!-- 승인 후 애드센스 광고 코드를 이 안에 붙여넣으세요 --></div>
+
+  <!-- ================= 탭 1 ================= -->
+  <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+    <header class="panel-head">
+      <p class="eyebrow">계산기 1</p>
+      <h2>물타기·추가매수 평단가 계산기</h2>
+      <p class="panel-lede">보유 수량과 평단가, 추가 매수 단가와 수량(또는 금액)을 넣으면 새 평단가·본전까지 필요한 상승률·추가 하락 시 손실 규모를 한 번에 보여 줍니다.</p>
+    </header>
+
+    <div class="calc-card">
+      <form id="form1" autocomplete="off" novalidate>
+        <fieldset class="field-group">
+          <legend>① 지금 보유한 상태</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="in1Qty">보유 수량 (주)</label>
+              <input id="in1Qty" type="text" inputmode="decimal" value="100" data-num="qty">
+            </div>
+            <div class="field">
+              <label for="in1Avg">보유 평균단가 <span class="unit unit-money">원</span></label>
+              <input id="in1Avg" type="text" inputmode="decimal" value="10,000" data-num="price">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>② 추가로 살 조건</legend>
+          <div class="seg" role="group" aria-label="추가 매수 입력 방식">
+            <button type="button" class="seg-btn is-on" data-mode="qty" aria-pressed="true">수량으로 입력</button>
+            <button type="button" class="seg-btn" data-mode="amount" aria-pressed="false">금액으로 입력</button>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="in1AddPrice">추가 매수 단가 <span class="unit unit-money">원</span></label>
+              <input id="in1AddPrice" type="text" inputmode="decimal" value="7,000" data-num="price">
+            </div>
+            <div class="field">
+              <label for="in1AddQty" id="lab1AddQty">추가 매수 수량 (주)</label>
+              <input id="in1AddQty" type="text" inputmode="decimal" value="100" data-num="qty">
+            </div>
+          </div>
+          <div class="field">
+            <label for="in1Cur">현재가 <span class="hint">(비우면 추가 매수 단가와 같다고 계산)</span></label>
+            <input id="in1Cur" type="text" inputmode="decimal" value="" placeholder="예: 7,000">
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">계산하기</button>
+          <button type="button" class="btn" data-reset="form1">초기화</button>
+          <button type="button" class="btn btn-ghost" data-copy="1">결과 복사</button>
+        </div>
+      </form>
+
+      <div class="results" id="out1" aria-live="polite"></div>
+    </div>
+
+    <div class="calc-card">
+      <form id="form1b" autocomplete="off" novalidate>
+        <fieldset class="field-group">
+          <legend>③ 거꾸로 계산 — 목표 평단가까지 필요한 추가 매수</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="in1bTarget">목표 평단가 <span class="unit unit-money">원</span></label>
+              <input id="in1bTarget" type="text" inputmode="decimal" value="8,500" data-num="price">
+            </div>
+            <div class="field field-static">
+              <span class="field-note">위 ①·②의 보유 수량·평단가·추가 매수 단가를 그대로 사용합니다.</span>
+            </div>
+          </div>
+        </fieldset>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">역산하기</button>
+        </div>
+      </form>
+      <div class="results" id="out1b" aria-live="polite"></div>
+    </div>
+
+    <article class="explain">
+      <h3>물타기는 평단가를 낮추는 대신 ‘걸린 돈’을 키웁니다</h3>
+      <p>1만 원에 100주를 보유한 상태에서 7,000원에 100주를 더 사면 새 평단가는 8,500원입니다. 본전까지 필요한 상승률은 42.9%에서 21.4%로 절반이 되지만, 투자 원금은 100만 원에서 170만 원으로 늘어납니다. 즉 물타기는 <strong>상승률 요구치는 낮추고, 하락이 이어질 때의 손실 금액은 키우는</strong> 교환이라서 “평단가가 얼마로 내려가는가”보다 “추가로 얼마까지 넣을 수 있는가”를 먼저 정해야 합니다.</p>
+      <p>계산 순서는 세 단계가 편합니다. ① 이 종목에 최대로 넣을 금액(시드의 몇 %)을 정하고, ② 1차·2차·3차 분할 간격을 미리 정한 뒤, ③ 이 계산기로 각 단계의 평단가와 그 시점의 평가손실을 확인합니다. 2차에서 손실 금액이 감당 한도를 넘는다면 1차 수량을 줄이는 것이 맞습니다.</p>
+      <p>결과 카드 아래의 <strong>하락 시나리오 표</strong>는 현재가에서 −10%, −20%가 더 빠졌을 때를 보여 줍니다. 물타기 직후의 손실률보다 이 표의 숫자가 실제 위험을 더 정확히 보여 줍니다. 레버리지 ETF는 하루 변동폭이 커서 이 −10%·−20%가 며칠 안에 올 수 있습니다.</p>
+      <p>반대 방향도 계산할 수 있습니다. <strong>역산 계산기</strong>에 목표 평단가를 넣으면 “그 평단가까지 낮추려면 몇 주를 더 사야 하는가”를 알려 줍니다. 이때 추가 매수 단가가 목표 평단가보다 높으면 평단가는 내려가지 않으므로 계산기가 그 사실을 알려 줍니다.</p>
+
+      <h3>계산 공식</h3>
+      <div class="table-wrap">
+        <table class="mini-table">
+          <caption>이 계산기에 쓰인 공식</caption>
+          <tbody>
+            <tr><th>새 평단가</th><td>(보유 수량 × 평단가 + 추가 수량 × 추가 단가) ÷ (보유 수량 + 추가 수량)</td></tr>
+            <tr><th>추가 수량(금액 입력 시)</th><td>투입 금액 ÷ 추가 매수 단가 (소수점 버림)</td></tr>
+            <tr><th>본전 필요 상승률</th><td>(새 평단가 ÷ 현재가 − 1) × 100</td></tr>
+            <tr><th>목표 평단가까지 추가 수량</th><td>보유 수량 × (평단가 − 목표 평단가) ÷ (목표 평단가 − 추가 단가)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>자주 묻는 질문</h3>
+      <details open>
+        <summary>Q. 물타기 평단가는 어떻게 계산하나요?</summary>
+        <p>기존에 산 금액과 새로 사는 금액을 더한 뒤, 전체 수량으로 나누면 됩니다. 예를 들어 10,000원 × 100주와 7,000원 × 100주를 보유하면 총 1,700,000원 ÷ 200주 = 8,500원이 새 평단가입니다. 수수료는 평단가에 거의 영향을 주지 않으므로 보통 넣지 않지만, 정확히 맞추려면 매수 금액에 수수료를 더해 계산하세요.</p>
+      </details>
+      <details>
+        <summary>Q. 물타기를 하면 본전이 정말 빨리 오나요?</summary>
+        <p>본전까지 필요한 ‘상승률’은 낮아지지만, 하락이 이어지면 손실 금액이 커집니다. 10,000원 100주가 7,000원이 된 상태(손실 30만 원)에서 같은 금액을 물타면 필요 상승률은 42.9%에서 21.4%로 줄지만, 주가가 제자리인 동안의 손실은 30만 원 그대로이고 여기서 10% 더 빠지면 손실은 44만 원이 됩니다(물타기하지 않았다면 37만 원). 물타기는 손실을 줄이는 계산이 아니라 <strong>회복에 필요한 상승률을 낮추는 대신 노출을 늘리는</strong> 계산입니다.</p>
+      </details>
+      <details>
+        <summary>Q. 2배·3배 레버리지 ETF도 물타기를 해도 되나요?</summary>
+        <p>레버리지 ETF는 횡보만 해도 가치가 줄어드는 상품이라 물타기의 위험이 더 큽니다. 같은 −20% 하락이라도 3배 ETF에서는 기초지수가 그만큼 빠졌다는 뜻이고, 반등이 와도 변동성 끌림 때문에 원금 회복이 늦어질 수 있습니다. 물타기 전에 2번 탭에서 ‘복구에 필요한 실제 상승률’과 ‘횡보 시 누적 감쇠’를 먼저 확인해 보세요.</p>
+      </details>
+    </article>
+  </section>
+
+  <!-- ============================================================
+       [광고 슬롯 B · 중간] 콘텐츠 사이 반응형 광고 1개.
+       광고 코드는 승인 후 이 주석 자리에 붙여넣으면 됩니다.
+       ============================================================ -->
+  <div class="ad-slot" data-ad="mid"><!-- 승인 후 애드센스 광고 코드를 이 안에 붙여넣으세요 --></div>
+
+  <!-- ================= 탭 2 ================= -->
+  <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
+    <header class="panel-head">
+      <p class="eyebrow">계산기 2</p>
+      <h2>레버리지(2배·3배) ETF 변동성 끌림 &amp; 손익분기 계산기</h2>
+      <p class="panel-lede">손실률만 넣으면 복구에 필요한 상승률이 나오고, 3배 ETF가 횡보장에서 5일·10일에 얼마나 줄어드는지 날마다 계산해 보여 줍니다.</p>
+    </header>
+
+    <div class="calc-card">
+      <form id="form2" autocomplete="off" novalidate>
+        <fieldset class="field-group">
+          <legend>① 손실에서 본전까지</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="in2Loss">원금 대비 손실률 (%)</label>
+              <input id="in2Loss" type="text" inputmode="decimal" value="30" data-num="pct">
+            </div>
+            <div class="field">
+              <label for="in2Lev">레버리지 배수</label>
+              <select id="in2Lev">
+                <option value="1">1배 (일반 ETF)</option>
+                <option value="2">2배</option>
+                <option value="3" selected>3배</option>
+              </select>
+            </div>
+          </div>
+          <p class="field-hint">손실률은 30처럼 양수로 넣으세요(−30%인 경우 30). 100 이상은 계산할 수 없습니다.</p>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>② 횡보장 누적 감쇠 시뮬레이션</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="in2Swing">하루 변동폭 (±%)</label>
+              <input id="in2Swing" type="text" inputmode="decimal" value="2" data-num="pct">
+            </div>
+            <div class="field">
+              <label for="in2Days">횡보 일수 (일)</label>
+              <select id="in2Days">
+                <option value="5">5일</option>
+                <option value="10" selected>10일</option>
+                <option value="20">20일</option>
+                <option value="60">60일(약 3개월)</option>
+              </select>
+            </div>
+          </div>
+          <div class="chips" role="group" aria-label="변동폭 빠른 선택">
+            <button type="button" class="chip" data-swing="0.5">±0.5%</button>
+            <button type="button" class="chip" data-swing="1">±1%</button>
+            <button type="button" class="chip is-on" data-swing="2">±2%</button>
+            <button type="button" class="chip" data-swing="3">±3%</button>
+            <button type="button" class="chip" data-swing="5">±5%</button>
+          </div>
+          <p class="field-hint">기초지수가 하루 +x%, 다음 날 −x%를 반복하는 전형적인 ‘제자리 횡보’를 가정합니다. 수수료·운용보수는 넣지 않았습니다.</p>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">계산하기</button>
+          <button type="button" class="btn" data-reset="form2">초기화</button>
+          <button type="button" class="btn btn-ghost" data-copy="2">결과 복사</button>
+        </div>
+      </form>
+
+      <div class="results" id="out2" aria-live="polite"></div>
+    </div>
+
+    <article class="explain">
+      <h3>레버리지 ETF가 ‘3배’가 아닌 이유</h3>
+      <p>SOXL·TQQQ 같은 상품은 <strong>하루 수익률의 3배</strong>를 목표로 합니다. 오늘 3배, 내일 3배를 반복하면 2일 누적은 3배가 아니라 복리로 계산됩니다. 기초지수가 +10%, −10%를 움직이면 지수는 0.99(1% 손실)인데, 3배 ETF는 1.30 × 0.70 = 0.91로 9%가 줄어듭니다. 이 차이가 <strong>변동성 끌림(volatility decay)</strong>입니다.</p>
+      <p>횡보의 폭이 클수록, 보유 기간이 길수록 손실이 커집니다. ±1% 횡보 10일이면 지수는 거의 그대로(약 −0.05%)인데 3배 ETF는 약 0.45% 줄고, ±3% 횡보 10일이면 지수는 −0.45%인데 3배 ETF는 약 4.0%까지 내려갑니다. 방향이 맞아도 변동이 크면 3배를 얻지 못하는 구조입니다.</p>
+
+      <h3>본전까지 필요한 상승률은 비대칭입니다</h3>
+      <p>−30%는 +30%로 돌아오지 않습니다. 0.7이 1이 되려면 +42.9%가 필요합니다. −50%면 +100%, −70%면 +233%가 필요합니다. 이 계산은 레버리지와 상관없이 모든 자산에 적용되지만, 3배 ETF는 하루 만에 −30%가 나올 수 있어 이 비대칭이 훨씬 자주 문제가 됩니다. 손실률을 30으로 넣고 레버리지를 3배로 두면, 기초지수가 <strong>약 12.6%</strong>만 올라도 원금 근처에 도달한다는 참고값도 함께 나옵니다(변동성 없는 단순 상승 가정).</p>
+
+      <h3>‘며칠만 들고 있으면 되지’가 통하지 않는 이유</h3>
+      <p>3배 ETF는 장기 보유용이 아니라 며칠 단위 트레이딩 도구로 설계됐습니다. 운용보수도 연 0.75~0.95% 수준으로 일반 ETF보다 높습니다. 횡보가 길어지면 방향을 맞혀도 손실이 쌓이므로, 진입 전에 “손절선까지 몇 %인지”와 “며칠 안에 결론을 낼 것인지”를 숫자로 정해 두는 편이 안전합니다.</p>
+
+      <h3>계산 공식</h3>
+      <div class="table-wrap">
+        <table class="mini-table">
+          <caption>이 계산기에 쓰인 공식</caption>
+          <tbody>
+            <tr><th>본전 필요 상승률</th><td>손실률 ÷ (1 − 손실률) × 100</td></tr>
+            <tr><th>레버리지 L에서 기초지수 필요 상승률</th><td>((1 ÷ (1 − 손실률))<sup>1/L</sup> − 1) × 100</td></tr>
+            <tr><th>n일 누적 수익률</th><td>Π(1 + 배수 × r<sub>i</sub>) − 1 &nbsp;(r<sub>i</sub>는 매일의 기초지수 등락률)</td></tr>
+            <tr><th>변동성 끌림(감쇠)</th><td>레버리지 ETF 누적 수익률 − (배수 × 기초지수 누적 수익률)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>자주 묻는 질문</h3>
+      <details open>
+        <summary>Q. 레버리지 ETF는 왜 횡보장에서 손실이 나나요?</summary>
+        <p>매일 수익률의 배수를 새로 계산하기 때문입니다. 100에서 +10%면 110, 다음 날 −10%면 99가 되어 제자리로 오지 않습니다. 3배 상품은 이 과정이 세 배로 벌어져, 지수가 제자리여도 상품 가치는 계속 줄어듭니다. 이것을 변동성 끌림 또는 감쇠라고 부릅니다.</p>
+      </details>
+      <details>
+        <summary>Q. 3배 ETF가 −30%가 되면 본전까지 얼마나 올라야 하나요?</summary>
+        <p>가격 기준으로 +42.9%가 필요합니다. 기초지수가 그만큼 오르면 된다는 뜻이 아니라, 3배 ETF 가격 자체가 42.9% 올라야 한다는 뜻입니다. 변동성 없이 기초지수가 꾸준히 오른다고 가정하면 기초지수 약 12.6% 상승이 필요하지만, 실제로는 오르내리며 오르기 때문에 그보다 더 필요할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>Q. 하루에 감쇠가 얼마나 되나요?</summary>
+        <p>기초지수가 ±2%로 횡보하면 3배 ETF는 하루 약 0.36%씩 줄어듭니다((1.06 × 0.94) = 0.9964). 10일이면 약 1.8%, 60일이면 약 10.3%입니다. ±1% 횡보라면 10일에 약 0.45%로 작지만, 변동성이 커지는 구간에서는 며칠 만에 몇 %가 사라집니다.</p>
+      </details>
+    </article>
+  </section>
+
+  <!-- ================= 탭 3 ================= -->
+  <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
+    <header class="panel-head">
+      <p class="eyebrow">계산기 3</p>
+      <h2>미국주식 환율 반영 실수익률 &amp; 양도소득세 간이 계산기</h2>
+      <p class="panel-lede">달러로 10% 벌어도 환율이 내리면 원화 수익은 줄어듭니다. 매수·매도 환율을 넣으면 환차손익을 분리해 보여 주고, 250만 원 공제와 22% 세율로 세후 순수익까지 계산합니다.</p>
+    </header>
+
+    <div class="calc-card">
+      <form id="form3" autocomplete="off" novalidate>
+        <fieldset class="field-group">
+          <legend>① 매매 조건 (달러)</legend>
+          <div class="grid-3">
+            <div class="field">
+              <label for="in3Buy">매수 단가 ($)</label>
+              <input id="in3Buy" type="text" inputmode="decimal" value="20.00" data-num="usd">
+            </div>
+            <div class="field">
+              <label for="in3Sell">매도 단가 ($)</label>
+              <input id="in3Sell" type="text" inputmode="decimal" value="22.50" data-num="usd">
+            </div>
+            <div class="field">
+              <label for="in3Qty">수량 (주)</label>
+              <input id="in3Qty" type="text" inputmode="decimal" value="100" data-num="qty">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>② 환율과 수수료</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="in3BuyFx">매수 시 환율 (원/$)</label>
+              <input id="in3BuyFx" type="text" inputmode="decimal" value="1,300" data-num="price">
+            </div>
+            <div class="field">
+              <label for="in3SellFx">매도 시 환율 (원/$)</label>
+              <input id="in3SellFx" type="text" inputmode="decimal" value="1,350" data-num="price">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="in3FeeBuy">매수 수수료율 (%)</label>
+              <input id="in3FeeBuy" type="text" inputmode="decimal" value="0.25" data-num="pct">
+            </div>
+            <div class="field">
+              <label for="in3FeeSell">매도 수수료율 (%)</label>
+              <input id="in3FeeSell" type="text" inputmode="decimal" value="0.25" data-num="pct">
+            </div>
+          </div>
+          <p class="field-hint">증권사·이벤트에 따라 수수료율이 다르니 실제 적용 요율을 넣으세요. 환전 스프레드와 제세금(SEC fee 등)은 포함하지 않았습니다.</p>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>③ 같은 해 다른 해외주식 손익 (선택)</legend>
+          <div class="field">
+            <label for="in3Other">올해 다른 해외주식 순손익 합계 (원) <span class="hint">이익은 +, 손실은 −</span></label>
+            <input id="in3Other" type="text" inputmode="decimal" value="0">
+          </div>
+          <p class="field-hint">해외주식 양도차익은 연간 합산 후 250만 원을 공제합니다. 다른 종목 손익을 넣으면 이번 거래에 실제로 붙는 세금만 따로 보여 줍니다.</p>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">계산하기</button>
+          <button type="button" class="btn" data-reset="form3">초기화</button>
+          <button type="button" class="btn btn-ghost" data-copy="3">결과 복사</button>
+        </div>
+      </form>
+
+      <div class="results" id="out3" aria-live="polite"></div>
+    </div>
+
+    <article class="explain">
+      <h3>환율이 붙으면 수익률이 달라집니다</h3>
+      <p>$100에 사서 $110에 팔면 달러 수익률은 10%입니다. 그런데 살 때 환율이 1,300원이고 팔 때 1,350원이라면 원화로는 130,000원 → 148,500원, <strong>14.2%</strong>가 됩니다. 반대로 환율이 1,250원으로 내리면 137,500원이 되어 5.8%로 줄어듭니다. 미국주식 수익률은 “달러 수익률”과 “원화 수익률”이 다르고, 세금은 원화 기준으로 매깁니다.</p>
+      <p>이 계산기는 세전 손익을 <strong>주가 손익</strong>과 <strong>환차손익</strong>으로 나눠 보여 줍니다. 주가 손익은 매수 환율로 환산한 값이고, 환차손익은 매도 시점의 보유 달러에 환율 차이를 곱한 값입니다. 둘을 더하면 세전 원화 손익이 됩니다.</p>
+
+      <h3>양도소득세 250만 원 공제 구조</h3>
+      <p>해외주식(미국 포함)을 팔아 생긴 이익은 <strong>연간 합산</strong>해서 기본공제 250만 원을 뺀 금액에 22%(소득세 20% + 지방소득세 2%)를 매깁니다. 다음 해 5월에 신고하며, 증권사가 원천징수하지 않는 점이 국내주식과 다릅니다. 손실은 같은 해 다른 해외주식 이익과 통산할 수 있지만, <strong>다음 해로 이월되지 않습니다</strong>. 그래서 12월에 평가손실 종목을 정리해 이익과 상계하는 “연말 손실 확정”이 자주 쓰입니다.</p>
+      <p>주의할 점은 과세 기준이 원화라는 것입니다. 달러로는 손실인데 환율 상승으로 원화로는 이익이 되는 경우도 있고, 그 반대도 있습니다. 이 계산기는 매도 대금과 매수 원가를 각각의 환율로 환산해 그 차이를 과세 대상으로 잡습니다.</p>
+
+      <h3>세후 실수익률로 봐야 하는 이유</h3>
+      <p>22% 세율은 수익의 5분의 1이 빠진다는 뜻입니다. 250만 원 공제를 이미 다 쓴 상태에서 1,000만 원을 벌면 세금은 220만 원, 세후 780만 원입니다. 단타처럼 매매가 잦으면 수수료도 무시할 수 없습니다. 매수·매도 각 0.25%면 왕복 0.5%로, 하루 두 번 회전하면 1%가 수수료로 나갑니다.</p>
+
+      <h3>계산 공식</h3>
+      <div class="table-wrap">
+        <table class="mini-table">
+          <caption>이 계산기에 쓰인 공식</caption>
+          <tbody>
+            <tr><th>매수 원가(원)</th><td>매수 단가 × 수량 × 매수 환율 × (1 + 매수 수수료율)</td></tr>
+            <tr><th>매도 대금(원)</th><td>매도 단가 × 수량 × 매도 환율 × (1 − 매도 수수료율)</td></tr>
+            <tr><th>주가 손익(원)</th><td>(매도 단가 − 매수 단가) × 수량 × 매수 환율</td></tr>
+            <tr><th>환차손익(원)</th><td>매도 단가 × 수량 × (매도 환율 − 매수 환율)</td></tr>
+            <tr><th>양도소득세</th><td>max(0, 연간 합산 이익 − 2,500,000) × 22%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>자주 묻는 질문</h3>
+      <details open>
+        <summary>Q. 250만 원 공제는 거래마다 받나요?</summary>
+        <p>아니요. 1월 1일부터 12월 31일까지의 해외주식 양도차익을 모두 합친 금액에서 한 번만 250만 원을 뺍니다. 따라서 이 계산기의 결과는 “이번 거래가 올해 유일한 해외주식 매매라면” 또는 “다른 손익을 입력했을 때”의 값입니다. 실제 신고 금액은 연말에 증권사 자료로 합산해 확인하세요.</p>
+      </details>
+      <details>
+        <summary>Q. 환율이 오르면 세금도 늘어나나요?</summary>
+        <p>네. 과세 대상은 원화로 환산한 양도차익이라서, 달러 수익이 같아도 환율이 높을 때 팔면 원화 이익이 커지고 세금도 늘어납니다. 반대로 환율이 크게 내리면 달러로 이익이어도 원화 기준으로는 손실이 될 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>Q. 해외주식 손실은 다음 해로 넘길 수 있나요?</summary>
+        <p>해외주식 양도소득은 손실 이월공제가 안 됩니다. 같은 해 다른 해외주식 이익과 통산하는 것만 가능합니다. 국내주식·펀드·파생 손익과도 통산되지 않으므로, 연말에 손실 종목을 정리할지 여부를 이 계산기로 미리 비교해 두면 도움이 됩니다.</p>
+      </details>
+    </article>
+  </section>
+
+  <!-- ============================================================
+       [광고 슬롯 C · 중간2] 필요할 때만 사용하세요. 광고가 너무 많으면
+       체류 시간과 애드센스 정책 평가에 불리합니다(본문 대비 광고 비중 권장 30% 이하).
+       ============================================================ -->
+  <div class="ad-slot" data-ad="mid2"><!-- 승인 후 애드센스 광고 코드를 이 안에 붙여넣으세요 --></div>
+
+  <!-- ================= 탭 4 ================= -->
+  <section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden>
+    <header class="panel-head">
+      <p class="eyebrow">계산기 4</p>
+      <h2>목표 수익률 · 분할 익절 매도가 계산기</h2>
+      <p class="panel-lede">매수가와 수량을 넣으면 3%·5%·10%·20% 목표 매도가와 예상 수익금을 표로 보여 주고, 비중을 나눠 파는 분할 익절의 평균 매도가까지 계산합니다.</p>
+    </header>
+
+    <div class="calc-card">
+      <form id="form4" autocomplete="off" novalidate>
+        <fieldset class="field-group">
+          <legend>① 매수 정보</legend>
+          <div class="grid-3">
+            <div class="field">
+              <label for="in4Buy">매수 단가 <span class="unit unit-money">원</span></label>
+              <input id="in4Buy" type="text" inputmode="decimal" value="10,000" data-num="price">
+            </div>
+            <div class="field">
+              <label for="in4Qty">수량 (주)</label>
+              <input id="in4Qty" type="text" inputmode="decimal" value="100" data-num="qty">
+            </div>
+            <div class="field">
+              <label for="in4Fee">수수료율 (%)</label>
+              <input id="in4Fee" type="text" inputmode="decimal" value="0" data-num="pct">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>② 분할 익절 계획</legend>
+          <div class="split-head">
+            <span>구간</span><span>목표 수익률(%)</span><span>비중(%)</span>
+          </div>
+          <div class="split-row">
+            <span class="split-label">1차</span>
+            <input id="in4R1" type="text" inputmode="decimal" value="3" aria-label="1차 목표 수익률">
+            <input id="in4W1" type="text" inputmode="decimal" value="40" aria-label="1차 비중">
+          </div>
+          <div class="split-row">
+            <span class="split-label">2차</span>
+            <input id="in4R2" type="text" inputmode="decimal" value="5" aria-label="2차 목표 수익률">
+            <input id="in4W2" type="text" inputmode="decimal" value="30" aria-label="2차 비중">
+          </div>
+          <div class="split-row">
+            <span class="split-label">3차</span>
+            <input id="in4R3" type="text" inputmode="decimal" value="10" aria-label="3차 목표 수익률">
+            <input id="in4W3" type="text" inputmode="decimal" value="30" aria-label="3차 비중">
+          </div>
+          <p class="field-hint">비중 합계가 100%가 아니어도 그 비율대로 계산합니다(합계 100% 권장).</p>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">계산하기</button>
+          <button type="button" class="btn" data-reset="form4">초기화</button>
+          <button type="button" class="btn btn-ghost" data-copy="4">결과 복사</button>
+        </div>
+      </form>
+
+      <div class="results" id="out4" aria-live="polite"></div>
+    </div>
+
+    <article class="explain">
+      <h3>목표가를 먼저 정하면 매매가 단순해집니다</h3>
+      <p>진입할 때 “얼마에 팔지”를 숫자로 정해 두면, 올라갈 때 팔 타이밍을 고민하지 않아도 되고 내려갈 때 손절선도 흔들리지 않습니다. 이 계산기는 매수가 기준으로 3%·5%·10%·20% 목표 매도가와 그때의 수익금을 한 표에 보여 줍니다. 수수료율을 넣으면 수수료를 뺀 실수익도 함께 나옵니다.</p>
+
+      <h3>레버리지 ETF의 3%는 기초지수 1%</h3>
+      <p>3배 ETF에서 3% 수익은 기초지수가 하루 1% 오르면 나옵니다. 2배는 1.5%입니다. 즉 레버리지 ETF의 목표 수익률은 기초지수의 움직임을 3으로 나눠 읽으면 감이 잡힙니다. 반대로 기초지수가 1% 빠지면 3% 손실이 나므로, 목표가와 손절가를 같은 폭으로 정해 두는 것이 일반적입니다.</p>
+
+      <h3>분할 익절은 평균 매도가로 결과가 갈립니다</h3>
+      <p>40%를 3%에서, 30%를 5%에서, 30%를 10%에서 팔면 평균 매도가는 매수가 대비 약 +5.7%입니다. 한 번에 10%에서 다 팔았다면 더 벌었겠지만, 10%까지 가지 않고 6%에서 되돌린 경우에는 한 주도 못 팔았을 수 있습니다. 분할 익절은 최고점을 맞히는 대신 <strong>평균을 확보하는</strong> 방식입니다.</p>
+
+      <h3>수수료와 세금을 뺀 실수익</h3>
+      <p>국내주식은 거래세와 수수료가 작아 3% 목표에서도 실수익이 거의 그대로 남습니다. 미국주식은 왕복 수수료에 양도소득세 22%(연 250만 원 공제 후)가 붙으므로, 3번 탭에서 세후 금액을 확인하는 편이 정확합니다. 목표 수익률이 낮을수록 수수료·세금 비중이 커진다는 점을 기억하세요.</p>
+
+      <h3>계산 공식</h3>
+      <div class="table-wrap">
+        <table class="mini-table">
+          <caption>이 계산기에 쓰인 공식</caption>
+          <tbody>
+            <tr><th>목표 매도가</th><td>매수 단가 × (1 + 목표 수익률)</td></tr>
+            <tr><th>예상 수익금</th><td>(매도가 − 매수 단가) × 수량 &nbsp;−&nbsp; 수수료</td></tr>
+            <tr><th>분할 평균 매도가</th><td>Σ(목표가 × 비중) ÷ Σ비중</td></tr>
+            <tr><th>3배 ETF 기준 기초지수</th><td>목표 수익률 ÷ 3 (2배는 ÷ 2)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>자주 묻는 질문</h3>
+      <details open>
+        <summary>Q. 목표 수익률 3%면 실제로 얼마를 버나요?</summary>
+        <p>매수 금액에 비례합니다. 1,000만 원어치를 사서 3%에서 팔면 30만 원이고, 수수료 0.25% 왕복(약 0.5%)을 빼면 약 25만 원입니다. 레버리지 ETF 단타에서는 목표 수익률보다 “얼마어치를 샀는가”가 실제 수익금을 결정합니다.</p>
+      </details>
+      <details>
+        <summary>Q. 분할 익절과 한 번에 파는 것 중 뭐가 유리한가요?</summary>
+        <p>계산상으로는 최고점에 몰아 파는 쪽이 항상 유리합니다. 다만 최고점은 미리 알 수 없습니다. 분할 익절은 평균 매도가를 확보해 심리적 부담을 줄이는 방법이고, 이 계산기의 평균 매도가를 보면 “이 정도면 만족한다”는 기준을 세우기 쉽습니다.</p>
+      </details>
+      <details>
+        <summary>Q. 목표가를 여러 개 넣고 싶으면 어떻게 하나요?</summary>
+        <p>‘목표 수익률별 매도가’ 표는 1%부터 30%까지의 주요 구간을 한 번에 보여 줍니다. 직접 정한 세 구간은 그 아래 ‘분할 익절 계획’에서 수익률과 비중을 바꾸면 매도가·매도 수량·수익금·평균 매도가가 바로 다시 계산됩니다.</p>
+      </details>
+    </article>
+  </section>
+
+  <section class="guide" aria-labelledby="guide-h">
+    <h2 id="guide-h">이 계산기들을 실제로 쓰는 순서</h2>
+    <ol class="steps">
+      <li><strong>진입 전:</strong> 4번 탭에서 목표 수익률과 매도가를 정하고, 손절선까지의 금액을 확인합니다.</li>
+      <li><strong>레버리지 상품이라면:</strong> 2번 탭에서 손실률별 복구 상승률과 횡보 감쇠를 먼저 봅니다. 오늘의 변동성이 크다면 목표 수익률을 낮추거나 수량을 줄이는 판단 근거가 됩니다.</li>
+      <li><strong>물타기를 고민할 때:</strong> 1번 탭에 보유 현황과 추가 매수 조건을 넣고, 하락 시나리오 표에서 −20%까지의 손실 금액을 봅니다. 감당이 안 되면 수량을 줄입니다.</li>
+      <li><strong>미국주식을 팔 때:</strong> 3번 탭에서 환율과 수수료를 넣어 세후 원화 순수익을 확인합니다. 연말에는 다른 종목 손익을 함께 넣어 250만 원 공제를 넘는지 점검합니다.</li>
+      <li><strong>기록:</strong> 결과 복사 버튼으로 계산 결과를 매매일지에 남기면 복기할 때 근거가 됩니다.</li>
+    </ol>
+    <p class="guide-note">모든 계산은 브라우저 안에서 이뤄지고 입력값은 서버로 전송되지 않습니다. 다만 다시 열었을 때 이어서 볼 수 있도록 마지막 입력값과 화면 설정을 이 기기의 브라우저 저장소(localStorage)에 남겨 둡니다. 원하지 않으면 초기화 버튼을 누르거나 브라우저 데이터를 지우면 됩니다.</p>
+  </section>
+
+  <!-- ============================================================
+       [광고 슬롯 D · 하단] 푸터 위 반응형 광고 1개.
+       ============================================================ -->
+  <div class="ad-slot" data-ad="bottom"><!-- 승인 후 애드센스 광고 코드를 이 안에 붙여넣으세요 --></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">
+      <strong>투자 유의 및 면책</strong><br>
+      이 사이트의 모든 계산 결과는 단순한 산술 참고값이며, 특정 종목·상품의 매수·매도 권유나 투자 자문이 아닙니다.
+      세율·공제·수수료·환율은 개인 상황과 시점에 따라 달라지므로 실제 세금은 증권사 자료나 세무 전문가 확인을 거쳐야 합니다.
+      레버리지 ETF는 원금 전액 손실이 가능한 고위험 상품입니다. 투자 판단과 그 결과는 투자자 본인에게 있습니다.
+    </p>
+    <nav class="footer-nav" aria-label="사이트 정보">
+      <a href="privacy.html">개인정보처리방침 및 광고 고지</a>
+      <span class="sep">·</span>
+      <a href="#intro">맨 위로</a>
+    </nav>
+    <p class="copyright">© 2026 90초 주식계산소 · 90초 스피드경제</p>
+  </div>
+</footer>
+
+<noscript>
+  <p style="max-width:720px;margin:24px auto;padding:16px;border:1px solid #d33;border-radius:12px;font-family:sans-serif">
+    계산 기능을 사용하려면 자바스크립트를 켜 주세요. 계산기는 서버 없이 브라우저에서 직접 동작합니다.
+  </p>
+</noscript>
+
+<script src="app.js" defer></script>
+</body>
+</html>

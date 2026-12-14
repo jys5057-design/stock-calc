@@ -1,0 +1,12 @@
+# robots.txt — 90초 주식계산소
+
+
+User-agent: *
+Allow: /
+Disallow: /tests/
+
+# Google AdSense 크롤러(광고 품질 확인)는 항상 허용
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://jys5057-design.github.io/stock-calc/sitemap.xml
